@@ -1,0 +1,230 @@
+name: 每日商店
+run-name: 每日商店
+
+# 每次執行：換一次登入憑證 -> 讀商店與餘額 -> 寫進 store.json
+# 倉庫是公開的，所以執行記錄只印狀態，不印任何憑證或帳號資料。
+on:
+  schedule:            # UTC 時間；台灣時間要加 8 小時
+    - cron: "4 0 * * *"    # 08:04 刷新後第一次
+    - cron: "26 0 * * *"   # 08:26 補抓（GitHub 排程有時會晚到或漏跑）
+    - cron: "11 6 * * *"   # 14:11 保持登入
+    - cron: "11 12 * * *"  # 20:11
+    - cron: "11 18 * * *"  # 02:11
+  workflow_dispatch:
+    inputs:
+      login_url:
+        description: "平常留空。登入過期時，貼上 localhost 開頭的整串網址"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: valorant-store
+  cancel-in-progress: false
+
+jobs:
+  store:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: 取回加密的登入狀態
+        uses: actions/cache/restore@v5
+        with:
+          path: .state/session.enc
+          key: riot-session-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: riot-session-
+
+      - name: 讀取商店
+        shell: python
+        env:
+          STATE_KEY: ${{ secrets.STATE_KEY }}
+        run: |
+          import base64, datetime, json, os, pathlib, subprocess
+          import urllib.error, urllib.parse, urllib.request
+
+          CLIENT = "riot-client"
+          REDIRECT = "http://localhost/redirect"
+          LOGIN = "https://auth.riotgames.com/authorize?" + urllib.parse.urlencode({
+              "client_id": CLIENT, "redirect_uri": REDIRECT, "response_type": "code",
+              "scope": "openid link ban lol_region account offline_access", "nonce": "1"})
+          VP = "85ad13f7-3d1b-5128-9eb2-7cd8ee0b5741"
+          RP = "e59aa87c-4cbf-517a-5983-6e81511be9b7"
+          PLATFORM = base64.b64encode(json.dumps({
+              "platformType": "PC", "platformOS": "Windows",
+              "platformOSVersion": "10.0.19042.1.256.64bit", "platformChipset": "Unknown"}).encode()).decode()
+          STATE = pathlib.Path(".state/session.enc")
+          OUT = pathlib.Path("store.json")
+          DATA = "https://valorant-api.com/v1/"
+
+          class Stop(Exception):
+              """帶著小工具看得懂的狀態代碼停下來。"""
+
+          def call(method, url, headers=None, body=None, form=None):
+              headers = {"User-Agent": "valorant-daily-store/1.0", "Accept": "application/json", **(headers or {})}
+              data = None
+              if form is not None:
+                  data = urllib.parse.urlencode(form).encode()
+                  headers["Content-Type"] = "application/x-www-form-urlencoded"
+              elif body is not None:
+                  data = json.dumps(body).encode()
+                  headers["Content-Type"] = "application/json"
+              request = urllib.request.Request(url, data=data, headers=headers, method=method)
+              try:
+                  with urllib.request.urlopen(request, timeout=25) as reply:
+                      status, raw = reply.status, reply.read()
+              except urllib.error.HTTPError as error:
+                  status, raw = error.code, error.read()
+              except (urllib.error.URLError, TimeoutError, OSError):
+                  raise Stop("riot_error") from None
+              try:
+                  parsed = json.loads(raw)
+              except ValueError:
+                  parsed = None
+              return status, parsed
+
+          def riot(method, url, headers, body=None):
+              status, reply = call(method, url, headers, body)
+              if status == 200 and isinstance(reply, dict):
+                  return reply
+              error = str((reply or {}).get("errorCode", "")) if isinstance(reply, dict) else ""
+              print("Riot 回應", status, "來自", urllib.parse.urlsplit(url).hostname)
+              if error == "SCHEDULED_DOWNTIME" or status == 503:
+                  raise Stop("maintenance")
+              raise Stop({403: "riot_blocked", 429: "riot_busy"}.get(status, "riot_error"))
+
+          def openssl(*args, data):
+              done = subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-iter", "200000", *args,
+                                     "-pass", "env:STATE_KEY"], input=data, capture_output=True)
+              return done.stdout if done.returncode == 0 else None
+
+          def save(token):
+              STATE.parent.mkdir(exist_ok=True)
+              sealed = openssl("-salt", data=json.dumps({"refresh_token": token}).encode())
+              if not sealed:
+                  raise Stop("bad_key")
+              STATE.write_bytes(sealed)
+
+          def saved():
+              if not STATE.exists():
+                  raise Stop("no_login")
+              try:
+                  return json.loads(openssl("-d", data=STATE.read_bytes()) or b"")["refresh_token"]
+              except (ValueError, KeyError, TypeError):
+                  raise Stop("bad_key") from None
+
+          def login():
+              if len(os.environ.get("STATE_KEY", "")) < 16:
+                  raise Stop("bad_key")
+              # 直接從事件檔讀，網址就不會出現在公開的執行記錄裡
+              event = json.loads(pathlib.Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+              pasted = str((event.get("inputs") or {}).get("login_url") or "").strip()
+              if pasted:
+                  code = urllib.parse.parse_qs(urllib.parse.urlsplit(pasted).query).get("code", [""])[0]
+                  if not code:
+                      raise Stop("bad_link")
+                  form, dead = {"grant_type": "authorization_code", "code": code, "redirect_uri": REDIRECT}, "link_expired"
+              else:
+                  form, dead = {"grant_type": "refresh_token", "refresh_token": saved()}, "login_expired"
+              status, reply = call("POST", "https://auth.riotgames.com/token", form={**form, "client_id": CLIENT})
+              if status != 200 or not isinstance(reply, dict) or not reply.get("access_token"):
+                  print("Riot 登入回應", status)
+                  if status in (400, 401) and isinstance(reply, dict) and reply.get("error"):
+                      raise Stop(dead)
+                  raise Stop({403: "riot_blocked", 429: "riot_busy", 503: "maintenance"}.get(status, "riot_error"))
+              token = reply.get("refresh_token") or form.get("refresh_token")
+              if not token:
+                  raise Stop("riot_error")
+              save(token)   # 憑證可能每次都換，先存好再做別的
+              return reply
+
+          def public(path):
+              status, reply = call("GET", DATA + path)
+              return reply.get("data") if status == 200 and isinstance(reply, dict) else None
+
+          def read_store(tokens):
+              bearer = {"Authorization": "Bearer " + tokens["access_token"]}
+              permit = riot("POST", "https://entitlements.auth.riotgames.com/api/token/v1", bearer, {})["entitlements_token"]
+              player = riot("GET", "https://auth.riotgames.com/userinfo", bearer)["sub"]
+              region = riot("PUT", "https://riot-geo.pas.si.riotgames.com/pas/v1/product/valorant", bearer,
+                            {"id_token": tokens.get("id_token")})["affinities"]["live"]
+              shard = "na" if region in ("latam", "br") else region
+              game = {**bearer, "X-Riot-Entitlements-JWT": permit, "X-Riot-ClientPlatform": PLATFORM,
+                      "X-Riot-ClientVersion": (public("version") or {}).get("riotClientVersion", "")}
+              host = "https://pd." + shard + ".a.pvp.net/store/"
+              panel = riot("POST", host + "v3/storefront/" + player, game, {})["SkinsPanelLayout"]
+              wallet = riot("GET", host + "v1/wallet/" + player, game).get("Balances") or {}
+              known = {}
+              for skin in public("weapons/skins?language=zh-TW") or []:
+                  for level in skin.get("levels") or []:
+                      known[level["uuid"].lower()] = (skin, level)
+              skins = []
+              for offer in panel["SingleItemStoreOffers"][:4]:
+                  item = str((offer.get("Rewards") or [{}])[0].get("ItemID") or offer["OfferID"]).lower()
+                  skin, level = known.get(item, ({}, {}))
+                  chroma = (skin.get("chromas") or [{}])[0]
+                  english = public("weapons/skinlevels/" + item + "?language=en-US") or {}
+                  skins.append({
+                      "name": skin.get("displayName") or english.get("displayName") or "未知造型",
+                      "nameEn": english.get("displayName") or "",
+                      "price": (offer.get("Cost") or {}).get(VP),
+                      "icon": level.get("displayIcon") or skin.get("displayIcon") or chroma.get("fullRender")})
+              if not skins:
+                  raise Stop("riot_error")
+              left = datetime.timedelta(seconds=int(panel["SingleItemOffersRemainingDurationInSeconds"]))
+              return {"fetchedAt": stamp(now()), "expiresAt": stamp(now() + left),
+                      "vp": wallet.get(VP, 0), "rp": wallet.get(RP, 0), "skins": skins}
+
+          def now():
+              return datetime.datetime.now(datetime.timezone.utc)
+
+          def stamp(moment):
+              return moment.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+          try:
+              old = json.loads(OUT.read_text()).get("store")
+          except (OSError, ValueError, AttributeError):
+              old = None
+          status, store = "ok", old
+          try:
+              store = read_store(login())
+          except Stop as stop:
+              status = str(stop)
+          except Exception as error:   # 只印錯誤種類，內容可能含憑證
+              print("未預期的錯誤：", type(error).__name__)
+              status = "riot_error"
+          print("狀態：", status)
+          OUT.write_text(json.dumps({"v": 1, "status": status, "checkedAt": stamp(now()), "store": store},
+                                    ensure_ascii=False, indent=1) + "\n")
+
+          repo = "https://github.com/" + os.environ.get("GITHUB_REPOSITORY", "")
+          pathlib.Path("LOGIN.md").write_text(f"""# 登入 Riot
+
+          登入網址約一分鐘就失效，請先看完再開始。
+
+          1. 先在另一個分頁打開[執行頁面]({repo}/actions/workflows/store.yml)，按 **Run workflow** 展開表單。
+          2. 打開 [Riot 官方登入頁]({LOGIN})登入。網址開頭必須是 `auth.riotgames.com` 或 `authenticate.riotgames.com`。
+          3. 登入後會停在「無法連上 localhost」的頁面，這是正常的。複製網址列的整串網址。
+          4. 立刻回到執行頁面，貼進表單，按綠色的 **Run workflow**。
+
+          那串網址等同一次性的登入憑證，不要傳給任何人。要讓登入全部失效，改 Riot 密碼即可。
+          """)
+
+      - name: 存回加密的登入狀態
+        if: always() && hashFiles('.state/session.enc') != ''
+        uses: actions/cache/save@v5
+        with:
+          path: .state/session.enc
+          key: riot-session-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: 發布 store.json
+        if: always()
+        run: |
+          git config user.name "daily-store"
+          git config user.email "actions@users.noreply.github.com"
+          git add store.json LOGIN.md
+          git commit -qm "更新商店" || exit 0
+          git pull -q --rebase && git push -q
