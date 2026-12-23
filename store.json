@@ -1,36 +1,36 @@
 {
  "v": 1,
  "status": "ok",
- "checkedAt": "2026-12-22T22:57:28Z",
+ "checkedAt": "2026-12-23T00:25:11Z",
  "store": {
-  "fetchedAt": "2026-12-22T22:57:28Z",
-  "expiresAt": "2026-12-23T00:00:01Z",
+  "fetchedAt": "2026-12-23T00:25:11Z",
+  "expiresAt": "2026-12-24T00:00:02Z",
   "vp": 285,
   "rp": 105,
   "skins": [
    {
-    "name": "末日騎士 奧丁",
-    "nameEn": "Doombringer Odin",
+    "name": "鉻風引擎 鬥牛犬",
+    "nameEn": "Chromedek Bulldog",
+    "price": 1275,
+    "icon": "https://media.valorant-api.com/weaponskinlevels/5939a264-43a1-caf8-cddf-f8ad017f8787/displayicon.png"
+   },
+   {
+    "name": "光之哨兵 暴徒",
+    "nameEn": "Sentinels of Light Vandal",
     "price": 2175,
-    "icon": "https://media.valorant-api.com/weaponskinlevels/030e4532-44fb-c430-cda5-a68442bcf4e5/displayicon.png"
+    "icon": "https://media.valorant-api.com/weaponskinlevels/968efd06-4549-65f4-9fb1-3f90d612e428/displayicon.png"
    },
    {
-    "name": "RGX 11z Pro 惡靈",
-    "nameEn": "RGX 11z Pro Spectre",
-    "price": 2175,
-    "icon": "https://media.valorant-api.com/weaponskinlevels/737d2d1b-4b47-87a4-6045-5183580d27ec/displayicon.png"
+    "name": "貴族 神射",
+    "nameEn": "Aristocrat Sheriff",
+    "price": 1275,
+    "icon": "https://media.valorant-api.com/weaponskinlevels/6d4766d0-41f0-8493-93eb-a4902a0c6034/displayicon.png"
    },
    {
-    "name": "光炫聲譜 鬥牛犬",
-    "nameEn": "Spectrum Bulldog",
-    "price": 2675,
-    "icon": "https://media.valorant-api.com/weaponskinlevels/43854c54-4263-571c-9be6-52b6d50d3190/displayicon.png"
-   },
-   {
-    "name": "黑市 蝴蝶刀",
-    "nameEn": "Black.Market Butterfly Knife",
-    "price": 3550,
-    "icon": "https://media.valorant-api.com/weaponskinlevels/49f20fc3-483e-6343-7981-e6b086eeac57/displayicon.png"
+    "name": "絲光摺葉 盜賊",
+    "nameEn": "SilkLeaf Bandit",
+    "price": 1275,
+    "icon": "https://media.valorant-api.com/weaponskinlevels/15fb7ca6-4540-dc10-a01b-1ba03cd8cfba/displayicon.png"
    }
   ]
  }
