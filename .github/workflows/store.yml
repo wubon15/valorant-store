@@ -4,12 +4,10 @@ run-name: 每日商店
 # 每次執行：換一次登入憑證 -> 讀商店與餘額 -> 寫進 store.json
 # 倉庫是公開的，所以執行記錄只印狀態，不印任何憑證或帳號資料。
 on:
-  schedule:            # UTC 時間；台灣時間要加 8 小時
-    - cron: "4 0 * * *"    # 08:04 刷新後第一次
-    - cron: "26 0 * * *"   # 08:26 補抓（GitHub 排程有時會晚到或漏跑）
-    - cron: "11 6 * * *"   # 14:11 保持登入
-    - cron: "11 12 * * *"  # 20:11
-    - cron: "11 18 * * *"  # 02:11
+  schedule:            # UTC 時間；台灣時間要加 8 小時。GitHub 常晚到數小時，所以多排幾次
+    - cron: "17,47 20-23 * * *"  # 04:17 到 07:47；07:00 後開始的會等到 08:01 才抓
+    - cron: "13,43 0-5 * * *"    # 08:13 到 13:43 補抓；已有今天的商店就跳過
+    - cron: "23 8,12,16 * * *"   # 16:23、20:23、00:23 更新餘額並保持登入
   workflow_dispatch:
     inputs:
       login_url:
@@ -20,16 +18,28 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: valorant-store
-  cancel-in-progress: false
-
 jobs:
+  wait:                # 離 08:00 刷新不到一小時就先等；手動執行不等
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    if: github.event_name == 'schedule'
+    steps:
+      - run: |
+          left=$(( 86400 - $(date -u +%s) % 86400 + 60 ))
+          if [ "$left" -le 3660 ]; then echo "等 $left 秒"; sleep "$left"; fi
+
   store:
+    needs: wait
+    if: ${{ !cancelled() }}
+    concurrency:
+      group: valorant-store
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref_name }}   # 等待期間可能有新結果，取最新的一版
 
       - name: 取回加密的登入狀態
         uses: actions/cache/restore@v5
@@ -184,10 +194,23 @@ jobs:
           def stamp(moment):
               return moment.strftime("%Y-%m-%dT%H:%M:%SZ")
 
+          def age(text):
+              moment = datetime.datetime.strptime(text, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc)
+              return (now() - moment).total_seconds()
+
           try:
-              old = json.loads(OUT.read_text()).get("store")
+              last = json.loads(OUT.read_text())
+              old = last.get("store")
           except (OSError, ValueError, AttributeError):
-              old = None
+              last, old = {}, None
+          if os.environ.get("GITHUB_EVENT_NAME") == "schedule":   # 手動執行一定會重抓
+              try:
+                  good = last["status"] == "ok"
+                  if not (good and age(old["expiresAt"]) >= 0) and age(last["checkedAt"]) < (3.5 * 3600 if good else 3000):
+                      print("資料還新，這次跳過")
+                      raise SystemExit(0)
+              except (KeyError, TypeError, ValueError):
+                  pass
           status, store = "ok", old
           try:
               store = read_store(login())
