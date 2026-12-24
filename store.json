@@ -1,36 +1,36 @@
 {
  "v": 1,
  "status": "ok",
- "checkedAt": "2026-12-23T21:25:13Z",
+ "checkedAt": "2026-12-24T00:21:39Z",
  "store": {
-  "fetchedAt": "2026-12-23T21:25:13Z",
-  "expiresAt": "2026-12-24T00:00:02Z",
+  "fetchedAt": "2026-12-24T00:21:39Z",
+  "expiresAt": "2026-12-25T00:00:02Z",
   "vp": 285,
   "rp": 105,
   "skins": [
    {
-    "name": "鉻風引擎 鬥牛犬",
-    "nameEn": "Chromedek Bulldog",
-    "price": 1275,
-    "icon": "https://media.valorant-api.com/weaponskinlevels/5939a264-43a1-caf8-cddf-f8ad017f8787/displayicon.png"
+    "name": "雷霆 小刀",
+    "nameEn": "Bolt Knife",
+    "price": 4350,
+    "icon": "https://media.valorant-api.com/weaponskinlevels/32d8d927-4009-308a-da58-7d98415c1917/displayicon.png"
    },
    {
-    "name": "光之哨兵 暴徒",
-    "nameEn": "Sentinels of Light Vandal",
-    "price": 2175,
-    "icon": "https://media.valorant-api.com/weaponskinlevels/968efd06-4549-65f4-9fb1-3f90d612e428/displayicon.png"
+    "name": "特戰英豪 GO！第1集 小刀",
+    "nameEn": "VALORANT GO! Vol. 1 Knife",
+    "price": 3550,
+    "icon": "https://media.valorant-api.com/weaponskinlevels/6e37a33a-416e-fcc0-ceb8-7784e18fbfe9/displayicon.png"
    },
    {
-    "name": "貴族 神射",
-    "nameEn": "Aristocrat Sheriff",
-    "price": 1275,
-    "icon": "https://media.valorant-api.com/weaponskinlevels/6d4766d0-41f0-8493-93eb-a4902a0c6034/displayicon.png"
+    "name": "紫金狂潮//2.0 爪刀",
+    "nameEn": "Prime//2.0 Karambit",
+    "price": 3550,
+    "icon": "https://media.valorant-api.com/weaponskinlevels/167481de-4732-b44a-06ad-938625015abe/displayicon.png"
    },
    {
-    "name": "絲光摺葉 盜賊",
-    "nameEn": "SilkLeaf Bandit",
-    "price": 1275,
-    "icon": "https://media.valorant-api.com/weaponskinlevels/15fb7ca6-4540-dc10-a01b-1ba03cd8cfba/displayicon.png"
+    "name": "惡鬼 暴徒",
+    "nameEn": "Oni Vandal",
+    "price": 1775,
+    "icon": "https://media.valorant-api.com/weaponskinlevels/9246f649-40b1-4077-31d1-be856acf5dd9/displayicon.png"
    }
   ]
  }
