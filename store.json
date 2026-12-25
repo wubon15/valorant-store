@@ -1,12 +1,12 @@
 {
  "v": 1,
  "status": "ok",
- "checkedAt": "2026-12-25T00:15:23Z",
+ "checkedAt": "2026-12-25T05:49:46Z",
  "store": {
-  "fetchedAt": "2026-12-25T00:15:23Z",
-  "expiresAt": "2026-12-26T00:00:01Z",
+  "fetchedAt": "2026-12-25T05:49:46Z",
+  "expiresAt": "2026-12-26T00:00:02Z",
   "vp": 285,
-  "rp": 115,
+  "rp": 135,
   "skins": [
    {
     "name": "暗夜行者 幻象",
