@@ -1,36 +1,36 @@
 {
  "v": 1,
  "status": "ok",
- "checkedAt": "2026-12-24T21:22:12Z",
+ "checkedAt": "2026-12-25T00:15:23Z",
  "store": {
-  "fetchedAt": "2026-12-24T21:22:12Z",
-  "expiresAt": "2026-12-25T00:00:02Z",
+  "fetchedAt": "2026-12-25T00:15:23Z",
+  "expiresAt": "2026-12-26T00:00:01Z",
   "vp": 285,
   "rp": 115,
   "skins": [
    {
-    "name": "雷霆 小刀",
-    "nameEn": "Bolt Knife",
-    "price": 4350,
-    "icon": "https://media.valorant-api.com/weaponskinlevels/32d8d927-4009-308a-da58-7d98415c1917/displayicon.png"
+    "name": "暗夜行者 幻象",
+    "nameEn": "Nocturnum Phantom",
+    "price": 2175,
+    "icon": "https://media.valorant-api.com/weaponskinlevels/1ef0a872-48cf-2ae2-2bbb-979869970b33/displayicon.png"
    },
    {
-    "name": "特戰英豪 GO！第1集 小刀",
-    "nameEn": "VALORANT GO! Vol. 1 Knife",
-    "price": 3550,
-    "icon": "https://media.valorant-api.com/weaponskinlevels/6e37a33a-416e-fcc0-ceb8-7784e18fbfe9/displayicon.png"
-   },
-   {
-    "name": "紫金狂潮//2.0 爪刀",
-    "nameEn": "Prime//2.0 Karambit",
-    "price": 3550,
-    "icon": "https://media.valorant-api.com/weaponskinlevels/167481de-4732-b44a-06ad-938625015abe/displayicon.png"
-   },
-   {
-    "name": "惡鬼 暴徒",
-    "nameEn": "Oni Vandal",
+    "name": "輻能危機001 制式手槍",
+    "nameEn": "Radiant Crisis 001 Classic",
     "price": 1775,
-    "icon": "https://media.valorant-api.com/weaponskinlevels/9246f649-40b1-4077-31d1-be856acf5dd9/displayicon.png"
+    "icon": "https://media.valorant-api.com/weaponskinlevels/13f3818c-4518-cf39-51f6-8cad1dc5bfc6/displayicon.png"
+   },
+   {
+    "name": "獄燄雙刃",
+    "nameEn": "Blades of Primordia",
+    "price": 4350,
+    "icon": "https://media.valorant-api.com/weaponskinlevels/3c88b5b5-4e7b-74e7-1964-488246de61b7/displayicon.png"
+   },
+   {
+    "name": "奈米威能 刺針",
+    "nameEn": "Nanomight Stinger",
+    "price": 1275,
+    "icon": "https://media.valorant-api.com/weaponskinlevels/2ef39286-4f10-05f4-e537-8e89a58c57f9/displayicon.png"
    }
   ]
  }
