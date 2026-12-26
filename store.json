@@ -1,36 +1,36 @@
 {
  "v": 1,
  "status": "ok",
- "checkedAt": "2026-12-25T21:24:45Z",
+ "checkedAt": "2026-12-26T00:01:14Z",
  "store": {
-  "fetchedAt": "2026-12-25T21:24:45Z",
-  "expiresAt": "2026-12-26T00:00:02Z",
+  "fetchedAt": "2026-12-26T00:01:14Z",
+  "expiresAt": "2026-12-27T00:00:01Z",
   "vp": 1385,
   "rp": 55,
   "skins": [
    {
-    "name": "暗夜行者 幻象",
-    "nameEn": "Nocturnum Phantom",
-    "price": 2175,
-    "icon": "https://media.valorant-api.com/weaponskinlevels/1ef0a872-48cf-2ae2-2bbb-979869970b33/displayicon.png"
-   },
-   {
-    "name": "輻能危機001 制式手槍",
-    "nameEn": "Radiant Crisis 001 Classic",
-    "price": 1775,
-    "icon": "https://media.valorant-api.com/weaponskinlevels/13f3818c-4518-cf39-51f6-8cad1dc5bfc6/displayicon.png"
-   },
-   {
-    "name": "獄燄雙刃",
-    "nameEn": "Blades of Primordia",
-    "price": 4350,
-    "icon": "https://media.valorant-api.com/weaponskinlevels/3c88b5b5-4e7b-74e7-1964-488246de61b7/displayicon.png"
-   },
-   {
-    "name": "奈米威能 刺針",
-    "nameEn": "Nanomight Stinger",
+    "name": "冬慶樂園 暴徒",
+    "nameEn": "Winterwunderland Vandal",
     "price": 1275,
-    "icon": "https://media.valorant-api.com/weaponskinlevels/2ef39286-4f10-05f4-e537-8e89a58c57f9/displayicon.png"
+    "icon": "https://media.valorant-api.com/weaponskinlevels/496b0096-4000-c1fc-102d-70a8b769d0d1/displayicon.png"
+   },
+   {
+    "name": "幻光星軌 神射",
+    "nameEn": "Holo Meridian Sheriff",
+    "price": 2175,
+    "icon": "https://media.valorant-api.com/weaponskinlevels/09931253-4125-1862-96f0-4099d01d20fb/displayicon.png"
+   },
+   {
+    "name": "雷霆 狂弒",
+    "nameEn": "Bolt Frenzy",
+    "price": 1775,
+    "icon": "https://media.valorant-api.com/weaponskinlevels/00e57cb8-4489-90cb-3a10-d38df5f3082f/displayicon.png"
+   },
+   {
+    "name": "相位衛士 逃犯",
+    "nameEn": "Phaseguard Outlaw",
+    "price": 2475,
+    "icon": "https://media.valorant-api.com/weaponskinlevels/fd6dfbcd-4a70-559b-d27e-62b914b7c21b/displayicon.png"
    }
   ]
  }
