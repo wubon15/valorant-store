@@ -1,36 +1,36 @@
 {
  "v": 1,
  "status": "ok",
- "checkedAt": "2026-12-26T20:14:30Z",
+ "checkedAt": "2026-12-27T00:01:16Z",
  "store": {
-  "fetchedAt": "2026-12-26T20:14:30Z",
-  "expiresAt": "2026-12-27T00:00:01Z",
+  "fetchedAt": "2026-12-27T00:01:16Z",
+  "expiresAt": "2026-12-28T00:00:02Z",
   "vp": 1385,
   "rp": 65,
   "skins": [
    {
-    "name": "冬慶樂園 暴徒",
-    "nameEn": "Winterwunderland Vandal",
+    "name": "凌空之志 奧丁",
+    "nameEn": "Altitude Odin",
     "price": 1275,
-    "icon": "https://media.valorant-api.com/weaponskinlevels/496b0096-4000-c1fc-102d-70a8b769d0d1/displayicon.png"
+    "icon": "https://media.valorant-api.com/weaponskinlevels/578e9077-4f88-260c-e54c-b988425c60e4/displayicon.png"
    },
    {
-    "name": "幻光星軌 神射",
-    "nameEn": "Holo Meridian Sheriff",
+    "name": "裂痕交鋒 鬼魅",
+    "nameEn": "Rupture Ghost",
+    "price": 875,
+    "icon": "https://media.valorant-api.com/weaponskinlevels/dbdc4d0a-4472-49bf-e560-c49c860e7e73/displayicon.png"
+   },
+   {
+    "name": "電能超載 神射",
+    "nameEn": "Overdrive Sheriff",
     "price": 2175,
-    "icon": "https://media.valorant-api.com/weaponskinlevels/09931253-4125-1862-96f0-4099d01d20fb/displayicon.png"
+    "icon": "https://media.valorant-api.com/weaponskinlevels/3cce8de1-4800-9372-e5eb-50a8e12a4eb7/displayicon.png"
    },
    {
-    "name": "雷霆 狂弒",
-    "nameEn": "Bolt Frenzy",
-    "price": 1775,
-    "icon": "https://media.valorant-api.com/weaponskinlevels/00e57cb8-4489-90cb-3a10-d38df5f3082f/displayicon.png"
-   },
-   {
-    "name": "相位衛士 逃犯",
-    "nameEn": "Phaseguard Outlaw",
-    "price": 2475,
-    "icon": "https://media.valorant-api.com/weaponskinlevels/fd6dfbcd-4a70-559b-d27e-62b914b7c21b/displayicon.png"
+    "name": "流光玉兔 警長",
+    "nameEn": "Luna Marshal",
+    "price": 1275,
+    "icon": "https://media.valorant-api.com/weaponskinlevels/5077391c-4106-6b3f-24c4-829be4cfbf38/displayicon.png"
    }
   ]
  }
