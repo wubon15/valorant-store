@@ -1,36 +1,36 @@
 {
  "v": 1,
  "status": "ok",
- "checkedAt": "2026-12-29T16:39:26Z",
+ "checkedAt": "2026-12-30T01:20:34Z",
  "store": {
-  "fetchedAt": "2026-12-29T16:39:26Z",
-  "expiresAt": "2026-12-30T00:00:01Z",
+  "fetchedAt": "2026-12-30T01:20:34Z",
+  "expiresAt": "2026-12-31T00:00:01Z",
   "vp": 1385,
   "rp": 65,
   "skins": [
    {
-    "name": "邊陲紀元 幻象",
-    "nameEn": "Neo Frontier Phantom",
+    "name": "末日獄炎 暴徒",
+    "nameEn": "Aemondir Vandal",
+    "price": 1775,
+    "icon": "https://media.valorant-api.com/weaponskinlevels/e8a3da62-4bdc-d7cb-1383-568b73b80b6b/displayicon.png"
+   },
+   {
+    "name": "黑荊棘 暴徒",
+    "nameEn": "Blackthorn Vandal",
     "price": 2175,
-    "icon": "https://media.valorant-api.com/weaponskinlevels/814fb822-4585-c9fe-85b4-bf8157646ae7/displayicon.png"
+    "icon": "https://media.valorant-api.com/weaponskinlevels/72569ba6-41c1-2b36-9f8b-6292c5ac8295/displayicon.png"
    },
    {
-    "name": "虛無時界 判官",
-    "nameEn": "ChronoVoid Judge",
+    "name": "奇點 幻象",
+    "nameEn": "Singularity Phantom",
     "price": 2175,
-    "icon": "https://media.valorant-api.com/weaponskinlevels/b0d5c4da-4d81-4386-e841-759818ce9b6c/displayicon.png"
+    "icon": "https://media.valorant-api.com/weaponskinlevels/0ff7ff25-42cf-769a-4e6d-bd833121302d/displayicon.png"
    },
    {
-    "name": "煙漠荒土 鬥牛犬",
-    "nameEn": "Wasteland Bulldog",
-    "price": 1275,
-    "icon": "https://media.valorant-api.com/weaponskinlevels/e9bc2389-4a3e-2d52-dc39-fd8c92011aae/displayicon.png"
-   },
-   {
-    "name": "稜鏡 鬼魅",
-    "nameEn": "Prism Ghost",
-    "price": 1275,
-    "icon": "https://media.valorant-api.com/weaponskinlevels/5546f723-4056-6700-80b8-f1b8d42e4952/displayicon.png"
+    "name": "稜鏡II 短管",
+    "nameEn": "Prism II Shorty",
+    "price": 875,
+    "icon": "https://media.valorant-api.com/weaponskinlevels/61f62d77-4f80-7664-2ea9-538f6fc4b241/displayicon.png"
    }
   ]
  }
