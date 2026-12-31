@@ -1,36 +1,36 @@
 {
  "v": 1,
  "status": "ok",
- "checkedAt": "2026-12-30T22:16:24Z",
+ "checkedAt": "2026-12-31T01:03:19Z",
  "store": {
-  "fetchedAt": "2026-12-30T22:16:24Z",
-  "expiresAt": "2026-12-31T00:00:01Z",
+  "fetchedAt": "2026-12-31T01:03:19Z",
+  "expiresAt": "2027-01-01T00:00:02Z",
   "vp": 1385,
   "rp": 65,
   "skins": [
    {
-    "name": "末日獄炎 暴徒",
-    "nameEn": "Aemondir Vandal",
+    "name": "黑淵尖塔 神射",
+    "nameEn": "Blackspyre Sheriff",
+    "price": 2175,
+    "icon": "https://media.valorant-api.com/weaponskinlevels/2abd27c1-4fdc-0e7f-c3ca-8d9204d02632/displayicon.png"
+   },
+   {
+    "name": "惡鬼 鬥牛犬",
+    "nameEn": "Oni Bulldog",
     "price": 1775,
-    "icon": "https://media.valorant-api.com/weaponskinlevels/e8a3da62-4bdc-d7cb-1383-568b73b80b6b/displayicon.png"
+    "icon": "https://media.valorant-api.com/weaponskinlevels/94456e3a-459f-4447-cc0d-7e9b5d01b81e/displayicon.png"
    },
    {
-    "name": "黑荊棘 暴徒",
-    "nameEn": "Blackthorn Vandal",
-    "price": 2175,
-    "icon": "https://media.valorant-api.com/weaponskinlevels/72569ba6-41c1-2b36-9f8b-6292c5ac8295/displayicon.png"
+    "name": "星靈夢翼 奧丁",
+    "nameEn": "Evori Dreamwings Odin",
+    "price": 2475,
+    "icon": "https://media.valorant-api.com/weaponskinlevels/e6b64b6e-41cb-a99f-dceb-c0bc95b93d0d/displayicon.png"
    },
    {
-    "name": "奇點 幻象",
-    "nameEn": "Singularity Phantom",
-    "price": 2175,
-    "icon": "https://media.valorant-api.com/weaponskinlevels/0ff7ff25-42cf-769a-4e6d-bd833121302d/displayicon.png"
-   },
-   {
-    "name": "稜鏡II 短管",
-    "nameEn": "Prism II Shorty",
-    "price": 875,
-    "icon": "https://media.valorant-api.com/weaponskinlevels/61f62d77-4f80-7664-2ea9-538f6fc4b241/displayicon.png"
+    "name": "地界燦霞 鬥牛犬",
+    "nameEn": "Horizon Bulldog",
+    "price": 1275,
+    "icon": "https://media.valorant-api.com/weaponskinlevels/079f6046-49c3-72e3-bcfa-a5b6d01910dc/displayicon.png"
    }
   ]
  }
