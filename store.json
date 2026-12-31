@@ -1,10 +1,10 @@
 {
  "v": 1,
  "status": "ok",
- "checkedAt": "2026-12-31T01:03:19Z",
+ "checkedAt": "2026-12-31T06:05:46Z",
  "store": {
-  "fetchedAt": "2026-12-31T01:03:19Z",
-  "expiresAt": "2027-01-01T00:00:02Z",
+  "fetchedAt": "2026-12-31T06:05:46Z",
+  "expiresAt": "2027-01-01T00:00:01Z",
   "vp": 1385,
   "rp": 65,
   "skins": [
