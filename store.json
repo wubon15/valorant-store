@@ -1,36 +1,36 @@
 {
  "v": 1,
  "status": "ok",
- "checkedAt": "2027-01-01T16:49:41Z",
+ "checkedAt": "2027-01-02T01:13:34Z",
  "store": {
-  "fetchedAt": "2027-01-01T16:49:41Z",
-  "expiresAt": "2027-01-02T00:00:01Z",
+  "fetchedAt": "2027-01-02T01:13:34Z",
+  "expiresAt": "2027-01-03T00:00:01Z",
   "vp": 1385,
   "rp": 65,
   "skins": [
    {
-    "name": "螺旋 幻象",
-    "nameEn": "Helix Phantom",
-    "price": 1775,
-    "icon": "https://media.valorant-api.com/weaponskinlevels/1d592085-42f4-6e27-598e-899e29cf26b7/displayicon.png"
-   },
-   {
-    "name": "鎏金帝王 警長",
-    "nameEn": "Sovereign Marshal",
-    "price": 1775,
-    "icon": "https://media.valorant-api.com/weaponskinlevels/c5dd6298-4928-5d64-5cd0-7fa41ea89d81/displayicon.png"
-   },
-   {
-    "name": "赤珀墨松 判官",
-    "nameEn": "Kohaku & Matsuba Judge",
+    "name": "永垂不朽 狂弒",
+    "nameEn": "Nunca Olvidados Frenzy",
     "price": 1275,
-    "icon": "https://media.valorant-api.com/weaponskinlevels/ccf16a23-4222-1abe-d8f0-93a782b5b449/displayicon.png"
+    "icon": "https://media.valorant-api.com/weaponskinlevels/55869fb8-4a79-e684-2000-028fa9f54060/displayicon.png"
    },
    {
-    "name": "百變星雲 小刀",
-    "nameEn": "Nebula Knife",
-    "price": 3550,
-    "icon": "https://media.valorant-api.com/weaponskinlevels/88d7c503-477f-c881-af2c-53bbab55807c/displayicon.png"
+    "name": "海洋星球 暴徒",
+    "nameEn": "Neptune Vandal",
+    "price": 1775,
+    "icon": "https://media.valorant-api.com/weaponskinlevels/49cea67c-4552-13c2-6b4b-8ba07761504e/displayicon.png"
+   },
+   {
+    "name": "泰坦刺甲 錘矛",
+    "nameEn": "Titanmail Mace",
+    "price": 2550,
+    "icon": "https://media.valorant-api.com/weaponskinlevels/4745ba48-4d62-b01c-9cb9-48848fec9b66/displayicon.png"
+   },
+   {
+    "name": "光之哨兵 幻象",
+    "nameEn": "Sentinels of Light Phantom",
+    "price": 2175,
+    "icon": "https://media.valorant-api.com/weaponskinlevels/83108c64-4b66-87bc-b4e0-db822cd466c7/displayicon.png"
    }
   ]
  }
